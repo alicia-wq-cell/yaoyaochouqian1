@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>灵犀抽签</title>
+</head>
+<body style="background:#f4f1de; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; margin:0; font-family:serif;">
+
+    <div style="text-align:center; margin-bottom:50px;">
+        <h1 style="color:#333; letter-spacing:5px; font-weight:normal;">灵犀是非签</h1>
+        <p style="color:#8d99ae; font-size:14px;">诚心默念，点击签筒</p>
+    </div>
+
+    <div id="stage" style="position:relative; width:200px; height:300px; display:flex; justify-content:center; align-items:flex-end;">
+        
+        <div id="stick" style="position:absolute; bottom:20px; width:30px; height:200px; background:#e9c46a; border-radius:3px; box-shadow:2px 2px 10px rgba(0,0,0,0.2); z-index:5; display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; font-weight:bold; font-size:18px; color:#4a4e69; transition: transform 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28); border:1px solid #d4a017; transform:translateY(0);"></div>
+
+        <div id="tube" onclick="doDraw()" style="position:relative; width:120px; height:180px; background:#2b2d42; border-radius:5px 5px 30px 30px; box-shadow:0 15px 35px rgba(0,0,0,0.3); z-index:10; cursor:pointer; display:flex; justify-content:center; align-items:center;">
+            <span style="color:rgba(255,255,255,0.1); font-size:60px;">靈</span>
+        </div>
+    </div>
+
+    <div id="hint" style="margin-top:60px; color:#e63946; font-size:18px; opacity:0; transition:0.5s;">心中所想，终有回响</div>
+
+    <script>
+        var isBusy = false;
+        function doDraw() {
+            if (isBusy) return;
+            isBusy = true;
+
+            var stick = document.getElementById('stick');
+            var tube = document.getElementById('tube');
+            var hint = document.getElementById('hint');
+
+            // 1. 重置
+            stick.style.transform = "translateY(0)";
+            hint.style.opacity = "0";
+
+            // 2. 摇晃动画 (直接通过JS控制避免CSS未加载)
+            var count = 0;
+            var shakeInterval = setInterval(function() {
+                var angle = (count % 2 === 0) ? 8 : -8;
+                tube.style.transform = "rotate(" + angle + "deg)";
+                count++;
+                if (count > 8) {
+                    clearInterval(shakeInterval);
+                    tube.style.transform = "rotate(0deg)";
+                    showResult();
+                }
+            }, 100);
+
+            function showResult() {
+                // 3. 随机结果
+                var res = Math.random() > 0.5 ? "【 是 · 顺遂 】" : "【 否 · 且慢 】";
+                stick.innerText = res;
+                
+                // 4. 弹出
+                stick.style.transform = "translateY(-180px)";
+                
+                setTimeout(function() {
+                    hint.style.opacity = "1";
+                    isBusy = false;
+                }, 400);
+            }
+        }
+    </script>
+</body>
+</html>
